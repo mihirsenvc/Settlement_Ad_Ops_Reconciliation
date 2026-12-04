@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AR &amp; Ticket Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Executive operations</p>
+        <h1>AR &amp; Ticket Management</h1>
+        <p class="muted">Edit cells in place. KPIs and charts recalculate instantly. Saving updates the <strong>existing</strong> sheet &mdash; no new tabs.</p>
+      </div>
+      <div class="actions">
+        <span id="dirty" class="badge" hidden>Unsaved edits in memory</span>
+        <button id="saveBtn" class="btn btn-dark" disabled>Save to .xlsx</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="row between">
+        <div>
+          <h2>Existing Excel workbook</h2>
+          <p class="muted small">Loads your current sheet only. Runs fully in your browser; nothing is uploaded.</p>
+        </div>
+        <div class="row">
+          <select id="sheetSelect" hidden aria-label="Select sheet tab"></select>
+          <button id="loadBtn" class="btn">Load .xlsx</button>
+          <input id="fileInput" type="file" accept=".xlsx,.xls" hidden />
+        </div>
+      </div>
+      <p id="active" class="muted small" hidden></p>
+      <p id="error" class="error" hidden></p>
+    </section>
+
+    <div id="empty" class="card empty">Load an existing Excel sheet to populate KPIs.</div>
+
+    <div id="dashboard" hidden>
+      <div id="kpis" class="grid kpis"></div>
+
+      <div class="grid charts">
+        <section class="card"><h3>Invoice vs credit note by BU</h3><div class="chart"><canvas id="buChart"></canvas></div></section>
+        <section class="card"><h3>Reason for revision</h3><div class="chart"><canvas id="reasonChart"></canvas></div></section>
+        <section class="card wide"><h3>SLA bottleneck funnel</h3><div class="chart short"><canvas id="funnelChart"></canvas></div></section>
+      </div>
+
+      <section class="card flush">
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Search tickets…" />
+          <select id="statusFilter"></select>
+          <select id="buFilter"></select>
+          <span id="count" class="muted small"></span>
+          <span class="muted small right">Double-click a cell to edit</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="thead"></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
