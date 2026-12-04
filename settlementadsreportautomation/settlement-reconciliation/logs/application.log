@@ -1,0 +1,39 @@
+2026-10-24T21:41:20+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 0 matched, 1112 exceptions in 0.102s
+2026-10-24T22:02:58+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 0 matched, 1112 exceptions in 0.097s
+2026-10-24T22:11:17+0530 ERROR asyncio Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\annappamadiwal.vc\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\annappamadiwal.vc\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-10-24T22:12:29+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 0 matched, 1112 exceptions in 0.081s
+2026-10-25T13:47:51+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 0 matched, 1112 exceptions in 0.070s
+2026-10-26T10:05:39+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 0 matched, 1112 exceptions in 0.100s
+2026-10-26T10:10:47+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 0 matched, 1112 exceptions in 0.114s
+2026-10-26T11:07:10+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 0 matched, 1112 exceptions in 0.093s
+2026-10-26T11:35:31+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 0 matched, 1112 exceptions in 0.042s
+2026-10-26T11:54:00+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 0 matched, 1112 exceptions in 0.049s
+2026-10-26T14:51:38+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 0 matched, 1112 exceptions in 0.048s
+2026-10-26T15:40:07+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.119s
+2026-10-26T15:59:54+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.078s
+2026-10-26T16:08:34+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.153s
+2026-10-26T16:12:37+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.112s
+2026-10-26T16:16:33+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.101s
+2026-10-26T21:21:01+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.174s
+2026-10-26T21:22:14+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.132s
+2026-10-26T21:42:48+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.093s
+2026-10-26T21:51:51+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.180s
+2026-10-26T22:07:43+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.078s
+2026-10-26T22:12:35+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.073s
+2026-10-27T10:32:14+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.138s
+2026-10-27T10:32:14+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.138s
+2026-10-27T10:40:52+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.095s
+2026-10-27T10:40:52+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.095s
+2026-10-27T10:47:25+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.139s
+2026-10-27T10:47:25+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.139s
+2026-10-27T11:40:33+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.128s
+2026-10-27T11:40:33+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.128s
+2026-10-27T11:48:11+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.110s
+2026-10-27T11:48:11+0530 INFO modules.reconciler Reconciliation completed: 1112 rows, 20 matched, 1092 exceptions in 0.110s
