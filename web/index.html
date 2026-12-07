@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Settlement reconciliation for Flipkart Search Ad Ops: ANPL, PC and SARAL." />
+  <title>Settlement Reconciliation · Flipkart Search Ad Ops</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark">◈</span><div><b>Flipkart Search Ad Ops</b><small>Settlement Reconciliation</small></div></div>
+    <div class="topbar-actions">
+      <span class="chip-dark">Browser-only · data never leaves your device</span>
+      <button id="exportAll" class="btn btn-light" disabled>Export full report (.xlsx)</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">FINANCE OPERATIONS · CONTROL CENTER</div>
+      <h1>ANPL · PC · SARAL settlement reconciliation</h1>
+      <p>Reconcile the Ads settlement report against the wallet download, quantify variance by campaign, and export an audit-ready report.</p>
+    </section>
+
+    <section class="card" id="uploadCard">
+      <div class="steps">
+        <div class="step">
+          <h3><span class="num">1</span> Settlement report</h3>
+          <input id="settlementFile" type="file" accept=".csv,.xlsx" aria-label="Settlement report" />
+          <p id="settlementCaption" class="muted small">Ads workbook (<code>.xlsx</code> with an <code>Ads</code> sheet) or standard CSV/XLSX</p>
+          <p id="rangeCaption" class="range" hidden></p>
+        </div>
+        <div class="step">
+          <h3><span class="num">2</span> Wallet transactions</h3>
+          <input id="walletFile" type="file" accept=".csv,.xlsx" aria-label="Wallet transaction report" />
+          <p id="walletCaption" class="muted small">Wallet export CSV (metadata rows skipped) or standard CSV/XLSX</p>
+        </div>
+      </div>
+      <div class="actions">
+        <label class="tol">Amount tolerance (₹)
+          <input id="tolerance" type="number" min="0" step="0.01" value="0.01" />
+        </label>
+        <button id="processBtn" class="btn" disabled>Run reconciliation</button>
+      </div>
+      <div id="rangeBlock" hidden></div>
+      <p id="status" class="status" role="status" hidden></p>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <p id="hint" class="info">Upload both source reports to begin. Identical files are rejected; reports are processed in memory.</p>
+
+    <section id="results" hidden>
+      <div class="results-head">
+        <h2>Reconciliation results</h2>
+        <p id="runMeta" class="muted small"></p>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="overview" role="tab">Executive overview</button>
+        <button class="tab" data-tab="calculator" role="tab">Campaign calculator</button>
+        <button class="tab" data-tab="exceptions" role="tab">Exceptions</button>
+      </nav>
+
+      <!-- Overview -->
+      <div class="panel" id="panel-overview">
+        <section class="card exec">
+          <div class="label">EXECUTIVE SUMMARY</div>
+          <h3 id="headline"></h3>
+          <ul id="insights"></ul>
+        </section>
+        <div id="overview" class="kpis"></div>
+        <ul id="warnings" class="warnings"></ul>
+        <div class="grid2">
+          <section class="card"><h4>Reconciliation outcome</h4><div class="chart"><canvas id="chartOutcome"></canvas></div></section>
+          <section class="card"><h4>Net variance by campaign</h4><div class="chart"><canvas id="chartCampaign"></canvas></div></section>
+        </div>
+        <section class="card"><h4>Daily trend</h4><div class="chart short"><canvas id="chartDaily"></canvas></div></section>
+        <section class="card">
+          <h4>Campaign summary</h4>
+          <div class="table-wrap"><table class="grid" id="campaignTable"></table></div>
+        </section>
+      </div>
+
+      <!-- Calculator -->
+      <div class="panel" id="panel-calculator" hidden>
+        <section class="card">
+          <h4>Settlement-date campaign calculation</h4>
+          <p class="muted small">Exact Ads-to-wallet transaction-ID lookups for the selected campaign group and date range. PC and ANPL are combined; SARAL is separate.</p>
+          <p id="calcRange" class="range"></p>
+          <div id="calcControls" class="actions left">
+            <label>From <input id="calcStart" type="date" /></label>
+            <label>To <input id="calcEnd" type="date" /></label>
+            <label>Campaign group <select id="campaignGroup"></select></label>
+            <button id="calcBtn" class="btn">Calculate</button>
+          </div>
+          <div id="calcOut" hidden>
+            <h4 id="calcTitle"></h4>
+            <table class="grid" id="summaryTable"></table>
+            <p class="muted small">Variance = Ads settlement amount − matched wallet gross amount. Missing wallet transactions are excluded.</p>
+            <div class="row-between">
+              <h4>Transaction calculation detail</h4>
+              <button id="downloadBtn" class="btn btn-light">Download .xlsx</button>
+            </div>
+            <div class="table-wrap"><table class="grid" id="detailTable"></table></div>
+            <p id="detailNote" class="muted small"></p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Exceptions -->
+      <div class="panel" id="panel-exceptions" hidden>
+        <section class="card flush">
+          <div class="toolbar">
+            <select id="excStatus" aria-label="Status filter"></select>
+            <select id="excCampaign" aria-label="Campaign filter"></select>
+            <input id="excSearch" type="search" placeholder="Search transaction or customer ID…" />
+            <span id="excCount" class="muted small"></span>
+          </div>
+          <div class="table-wrap tall"><table class="grid" id="excTable"></table></div>
+          <div class="pager">
+            <button id="excPrev" class="btn btn-light">‹ Previous</button>
+            <span id="excPage" class="muted small"></span>
+            <button id="excNext" class="btn btn-light">Next ›</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Flipkart Search Ad Ops · Finance Operations · Reports are processed locally in this browser session.</footer>
+
+  <dialog id="saralDialog">
+    <h3>SARAL campaign not available</h3>
+    <p>No SARAL transactions were found in the uploaded settlement report. Check that its transaction IDs use the <code>ADS_GMV_SETTLE_&lt;digits&gt;</code> format.</p>
+    <button id="saralClose" class="btn">Close</button>
+  </dialog>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
